@@ -7,7 +7,7 @@
     flake-utils.url = "github:numtide/flake-utils";
 
     artemisSrc = {
-      url = "github:artemis-dev/artemis/master";
+      url = "github:artemis-dev/artemis/develop";
       flake = false;
     };
 
@@ -118,6 +118,10 @@
 
           source ${root}/bin/thisroot.sh
           source ${artemis}/bin/thisartemis.sh
+
+          # Let ROOT/cling resolve headers referenced by ARTEMIS PCM files.
+          artemisIncludePath="$(artemis-config --incdir | tr ' ' ':')"
+          export ROOT_INCLUDE_PATH="$artemisIncludePath''${ROOT_INCLUDE_PATH:+:$ROOT_INCLUDE_PATH}"
 
           # ------------------------------------------------
           # GETDecoder for ROOT/cling

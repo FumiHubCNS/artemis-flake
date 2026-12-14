@@ -18,7 +18,7 @@
 
 stdenv.mkDerivation {
   pname = "artemis";
-  version = "main";
+  version = "develop-${src.shortRev or "unknown"}";
 
   inherit src;
 

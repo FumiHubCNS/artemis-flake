@@ -1,6 +1,7 @@
 # Nix flake package for artemis
 
-This is a flake for the [artemis](https://github.com/artemis-dev/artemis/tree/main).
+This is a flake for [ARTEMIS develop](https://github.com/artemis-dev/artemis/tree/develop).
+The exact upstream commit is pinned in `flake.lock`; the package version includes its short revision.
 
 ## Usage
 
@@ -46,10 +47,6 @@ This is a flake for the [artemis](https://github.com/artemis-dev/artemis/tree/ma
 
           shellHook = ''
             ${runtimeShellHook}
-
-            # Let ROOT/cling resolve headers referenced by ARTEMIS PCM files.
-            artemisIncludePath="$(artemis-config --incdir | tr ' ' ':')"
-            export ROOT_INCLUDE_PATH="$artemisIncludePath''${ROOT_INCLUDE_PATH:+:$ROOT_INCLUDE_PATH}"
 
             echo
             echo "ARTEMIS workdir:"
